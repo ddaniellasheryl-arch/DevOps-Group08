@@ -1,0 +1,6 @@
+{
+  "name": "SFSMS — Smart Family Service Management System",
+  "description": "Centralized household service management platform for families, service providers, and platform administrators to request, schedule, track, review, and account for domestic services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
