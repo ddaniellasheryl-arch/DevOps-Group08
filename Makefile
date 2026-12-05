@@ -1,17 +1,31 @@
+.PHONY: install run migrate test lint format
 
-.PHONY: install run test lint format
+VENV_DIR = backend/.venv
+
+ifeq ($(OS),Windows_NT)
+    VENV_PYTHON = $(VENV_DIR)/Scripts/python.exe
+    CREATE_VENV = py -3 -m venv $(VENV_DIR)
+else
+    VENV_PYTHON = $(VENV_DIR)/bin/python
+    CREATE_VENV = python3 -m venv $(VENV_DIR)
+endif
 
 install:
-	cd backend && python -m pip install -r requirements.txt
+	$(CREATE_VENV)
+	$(VENV_PYTHON) -m pip install --upgrade pip
+	$(VENV_PYTHON) -m pip install -r backend/requirements.txt
 
 run:
-	cd backend && python manage.py runserver 127.0.0.1:8000
+	$(VENV_PYTHON) backend/manage.py runserver 127.0.0.1:8000
+
+migrate:
+	$(VENV_PYTHON) backend/manage.py migrate
 
 test:
-	cd backend && python manage.py test
+	cd backend && ../$(VENV_PYTHON) manage.py test core
 
 lint:
-	cd backend && python -m flake8 config core manage.py
+	$(VENV_PYTHON) -m flake8 backend/config backend/core backend/manage.py
 
 format:
-	cd backend && python -m black config core manage.py
+	$(VENV_PYTHON) -m black backend/config backend/core backend/manage.py
